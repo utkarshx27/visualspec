@@ -107,7 +107,7 @@ export function createVisualSpecServer(): McpServer {
     "Run the full visual generation pipeline (model adapter + deterministic typography overlay + QA)",
     {
       spec: z.union([z.string(), z.record(z.unknown())]).describe("VisualSpec YAML string, file path, or JSON object"),
-      provider: z.enum(["mock", "openai", "gemini"]).optional().describe("Image provider adapter (default: mock)"),
+      provider: z.enum(["mock", "openai", "gemini", "deftrouter"]).optional().describe("Image provider adapter (default: mock)"),
       outputDir: z.string().optional().describe("Directory to write output PNG and bundle"),
     },
     async (params) => {

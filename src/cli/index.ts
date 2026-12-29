@@ -138,7 +138,7 @@ program
 program
   .command("compile <specFile>")
   .description("Compile the prompt and negative constraints for a target image generation provider")
-  .option("-p, --provider <provider>", "Target provider (mock, openai, gemini)", "mock")
+  .option("-p, --provider <provider>", "Target provider (mock, openai, gemini, deftrouter)", "mock")
   .action((specFile, options) => {
     const spec = loadSpecFile(specFile);
     const resolved = resolveSpec(spec);
@@ -183,7 +183,7 @@ program
 program
   .command("generate <specFile>")
   .description("Run the full visual generation pipeline (model adapter + deterministic rendering + QA)")
-  .option("-p, --provider <provider>", "Image provider (mock, openai, gemini)", "mock")
+  .option("-p, --provider <provider>", "Image provider (mock, openai, gemini, deftrouter)", "mock")
   .option("-o, --output <dir>", "Output directory")
   .action(async (specFile, options) => {
     const spec = loadSpecFile(specFile);

@@ -151,6 +151,15 @@ npx @utkarshx27/visualspec render examples/product-launch/spec.yaml --output ./o
 npx @utkarshx27/visualspec generate examples/product-launch/spec.yaml --provider mock --output ./output/demo-launch
 ```
 
+To use FLUX 3.1 for the background, set `DEFTROUTER_API_KEY` in the environment of the CLI or MCP server. The default stays `mock`. Preview the prompt locally before requesting a paid image.
+
+```bash
+npx @utkarshx27/visualspec compile examples/product-launch/spec.yaml --provider deftrouter
+npx @utkarshx27/visualspec generate examples/product-launch/spec.yaml --provider deftrouter --output ./output/flux-launch
+```
+
+Only `generate` (or `visual_generate` with `provider: "deftrouter"`) sends the compiled prompt and framing to Deftrouter. It requests one image in fast mode at 2 MP, fits it to the canvas, and overlays text locally. If a request is interrupted, check History and Usage before running it again. Each invocation starts a new job.
+
 ### 6. Verify Asset Quality with Visual QA
 
 ```bash

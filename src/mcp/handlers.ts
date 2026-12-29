@@ -86,7 +86,7 @@ export async function handleRender(params: {
 
 export async function handleGenerate(params: {
   spec: string | Record<string, unknown>;
-  provider?: "mock" | "openai" | "gemini" | string;
+  provider?: "mock" | "openai" | "gemini" | "deftrouter" | string;
   outputDir?: string;
 }) {
   const spec = parseSpecInput(params.spec);
